@@ -1,0 +1,5 @@
+Copia tus archivos originales en esta carpeta con estos nombres exactos:
+Beezle.otf
+KineticBravely.ttf
+BelgianoSerif.ttf
+Verifica que su licencia permita uso web.
