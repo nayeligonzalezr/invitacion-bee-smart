@@ -8,7 +8,7 @@ export default function AttendanceForm({ info }) {
   const date = info.dates.find(item => item.id === dateId);
   const time = info.times.find(item => item.id === timeId);
   const ready = Boolean(date && time);
-  const message = ready ? `¡Hola, Bee Smart English Academy! 🐝\nMe gustaría confirmar mi asistencia a la clase demostrativa gratuita de inglés.\n\n📅 Fecha: ${date.label}\n🕒 Horario: ${time.message}\n📍 Lugar: ${info.venue}, Tepeapulco.\n\n¿Podrían confirmarme la disponibilidad de este horario? ¡Muchas gracias!` : '';
+  const message = ready ? `¡Hola, Bee Smart English Academy! 🐝\nMe gustaría confirmar mi asistencia a la clase demostrativa gratuita de inglés.\n\n📅 Fecha de Interés: ${date.label}\n🕒 Horario: ${time.message}\n\n¡Muchas gracias!` : '';
   const whatsappUrl = `https://wa.me/${info.whatsapp}?text=${encodeURIComponent(message)}`;
   return <div className="booking">
     <p className="small-label" lang="en">CONFIRM YOUR ATTENDANCE!</p>
@@ -29,7 +29,7 @@ export default function AttendanceForm({ info }) {
       <div className="select-wrap"><select id="session-time" value={timeId} disabled={!date} required onChange={event => setTimeId(event.target.value)}><option value="">{date ? 'Elige tu horario' : 'Primero selecciona la fecha'}</option>{info.times.map(t => <option key={t.id} value={t.id}>{t.label}</option>)}</select><FiChevronDown aria-hidden="true"/></div>
       <div className="summary" aria-live="polite">{ready ? <><FiCheck/><div className="summary-content"><strong>Tu sesión seleccionada</strong><span>{date.weekday} {date.day} de diciembre</span><span>{time.label}</span></div></> : <><FiCalendar/><span>{date ? 'Ahora selecciona tu horario.' : 'Selecciona una fecha y un horario para continuar.'}</span></>}</div>
       <button type="submit" className="whatsapp-button" disabled={!ready}><FaWhatsapp/> Confirmar asistencia por WhatsApp</button>
-      <p className="booking-note">Se abrirá WhatsApp con tu mensaje listo para enviar. La academia confirmará la disponibilidad.</p>
+      <p className="booking-note">Se abrirá WhatsApp con tu mensaje listo para enviar.</p>
     </form>
   </div>;
 }
